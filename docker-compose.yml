@@ -1,0 +1,30 @@
+
+services:
+  mongodb:
+    image: mongodb/mongodb-atlas-local:latest
+    container_name: company-ai-mongodb
+    hostname: mongodb
+
+    environment:
+      # Set MONGODB_PASSWORD in a root .env file (see .env.example) or your
+      # shell before first start. Default keeps local demo working out of
+      # the box. The same password must be used in backend/.env MONGODB_URI.
+      # NOTE: changing it after the volume is initialised does NOT change
+      # the existing MongoDB user's password; see README Troubleshooting.
+      MONGODB_INITDB_ROOT_USERNAME: companyai
+      MONGODB_INITDB_ROOT_PASSWORD: ${MONGODB_PASSWORD:-Password123!}
+
+    ports:
+      - "27017:27017"
+
+    volumes:
+      - mongodb_data:/data/db
+      - mongodb_config:/data/configdb
+      - mongodb_search:/data/mongot
+
+    restart: unless-stopped
+
+volumes:
+  mongodb_data:
+  mongodb_config:
+  mongodb_search:
